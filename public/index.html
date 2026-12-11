@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101412" />
+    <meta name="description" content="Fronteira Zero: protótipo FPS tático de equipes em uma arena 3D original." />
+    <title>Fronteira Zero — Operação Vanguarda</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20261211-3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="lobby" class="screen lobby-screen" aria-label="Lobby do jogo">
+        <header class="lobby-header">
+          <a class="brand" href="/" aria-label="Fronteira Zero — início">
+            <span class="brand-mark">FZ</span>
+            <span class="brand-copy"><strong>FRONTEIRA ZERO</strong><small>OPERAÇÃO VANGUARDA</small></span>
+          </a>
+          <div class="header-status"><span class="status-dot"></span> SIMULAÇÃO LOCAL <span class="version">WEB BUILD 01</span></div>
+        </header>
+
+        <div class="lobby-content">
+          <section class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> UNIDADE FZ · BRIEFING DE COMBATE</p>
+            <h1>ENTRE NA<br /><em>LINHA DE FRENTE</em></h1>
+            <p class="hero-description">Forme sua equipe, domine o mapa e alcance o primeiro a 15 eliminações. A missão começa quando você estiver pronto.</p>
+            <div class="feature-row" aria-label="Recursos do protótipo">
+              <span>FPS 3D</span><span>ARENA TÁTICA</span><span>BOTS DE COMBATE</span>
+            </div>
+            <button id="start-button" class="primary-button" type="button">
+              <span class="button-icon">▶</span><span>INICIAR OPERAÇÃO</span><span class="button-arrow">↗</span>
+            </button>
+            <p class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mover <span>·</span> mouse mirar <span>·</span> clique atirar</p>
+          </section>
+
+          <aside class="briefing-card" aria-label="Briefing da missão">
+            <div class="card-topline"><span>01 / MISSÃO ATIVA</span><span class="card-signal">● AO VIVO</span></div>
+            <div class="map-preview" aria-hidden="true">
+              <div class="map-grid"></div><div class="map-lane lane-one"></div><div class="map-lane lane-two"></div>
+              <span class="map-point point-a">A</span><span class="map-point point-b">B</span>
+              <span class="map-player player-one"></span><span class="map-player player-two"></span><span class="map-player player-three"></span>
+              <span class="map-label">DOCA 07 · SETOR CINZA</span>
+            </div>
+            <h2>ELIMINAÇÃO DE EQUIPE</h2>
+            <p>Dois esquadrões. Uma arena. Coordene seus avanços e proteja sua unidade.</p>
+            <div class="mission-meta">
+              <div><small>FORMATO</small><strong>4 × 4 · BOTS</strong></div>
+              <div><small>VITÓRIA</small><strong>15 ELIMINAÇÕES</strong></div>
+            </div>
+            <div class="team-preview">
+              <span class="team-tag alpha-tag"><i></i> FZ ALFA</span><span class="versus">VS</span><span class="team-tag bravo-tag"><i></i> BRAVO</span>
+            </div>
+            <div class="static-note"><span>ⓘ</span> Protótipo local. Não inclui PvP online.</div>
+          </aside>
+        </div>
+
+        <footer class="lobby-footer">
+          <span>FRONTEIRA ZERO <b>·</b> PROTÓTIPO FPS WEB</span>
+          <span>CONTEÚDO ORIGINAL <b>·</b> CONTROLES: WASD + MOUSE</span>
+        </footer>
+      </section>
+
+      <section id="game" class="screen game-screen hidden" aria-label="Arena FPS">
+        <div id="game-root" class="game-root"></div>
+        <div class="game-vignette" aria-hidden="true"></div>
+
+        <header class="game-topbar">
+          <div class="game-brand"><span class="mini-mark">FZ</span><span>OPERAÇÃO VANGUARDA<small>DOCA 07 · ELIMINAÇÃO</small></span></div>
+          <div class="score-panel" aria-live="polite">
+            <div class="score-team blue-score"><small>FZ ALFA</small><strong id="blue-score">00</strong></div>
+            <div class="score-clock"><span id="round-time">03:00</span><small>ALVO 15</small></div>
+            <div class="score-team red-score"><small>BRAVO</small><strong id="red-score">00</strong></div>
+          </div>
+          <button id="pause-button" class="icon-button" type="button" aria-label="Pausar partida"><span>Ⅱ</span></button>
+        </header>
+
+        <div class="crosshair" aria-hidden="true"><span></span><i></i><b></b><em></em></div>
+        <div id="center-message" class="center-message" aria-live="polite"></div>
+        <div id="kill-feed" class="kill-feed" aria-live="polite"></div>
+        <div id="hit-marker" class="hit-marker" aria-hidden="true">×</div>
+
+        <section class="player-hud" aria-label="Status do operador">
+          <div class="health-block">
+            <span class="hud-label">OPERADOR</span><strong id="health-value">100</strong><span class="hud-unit">HP</span>
+            <div class="meter"><i id="health-meter"></i></div>
+          </div>
+          <div class="weapon-block"><div><span id="weapon-name">AR-4</span><small id="weapon-class">RIFLE TÁTICO</small></div><strong><span id="ammo-value">30</span><i> / </i><small id="reserve-value">90</small></strong></div>
+          <div class="personal-score"><span>ELIMINAÇÕES</span><strong id="personal-kills">0</strong></div>
+        </section>
+
+        <div class="game-hint" id="game-hint">ESC · PAUSAR <span>R · RECARREGAR</span> 1 / 2 · TROCAR ARMA</div>
+
+        <div id="mobile-controls" class="mobile-controls" aria-label="Controles touch">
+          <div class="move-pad" aria-label="Movimentação">
+            <button type="button" data-move="forward" aria-label="Avançar">▲</button>
+            <div><button type="button" data-move="left" aria-label="Mover à esquerda">◀</button><button type="button" data-move="back" aria-label="Recuar">▼</button><button type="button" data-move="right" aria-label="Mover à direita">▶</button></div>
+          </div>
+          <div class="touch-actions"><button id="reload-touch" type="button" class="touch-secondary">RECARREGAR</button><button id="switch-touch" type="button" class="touch-secondary">TROCAR ARMA</button><button id="fire-touch" type="button" class="fire-button" aria-label="Atirar">ATIRAR</button></div>
+        </div>
+
+        <div id="pause-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="overlay-card"><p class="eyebrow">OPERAÇÃO EM ESPERA</p><h2 id="pause-title">PAUSADO</h2><p>Reorganize sua posição e volte para a arena.</p><button id="resume-button" class="primary-button" type="button"><span>RETOMAR OPERAÇÃO</span><span class="button-arrow">↗</span></button><button id="exit-button" class="text-button" type="button">VOLTAR AO BRIEFING</button></div>
+        </div>
+        <div id="result-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="overlay-card"><p id="result-kicker" class="eyebrow">FIM DA OPERAÇÃO</p><h2 id="result-title">VITÓRIA</h2><p id="result-copy">A equipe FZ garantiu o setor.</p><div class="result-score"><span id="result-blue">00</span><i>—</i><span id="result-red">00</span></div><button id="play-again-button" class="primary-button" type="button"><span>JOGAR NOVAMENTE</span><span class="button-arrow">↻</span></button><button id="result-exit-button" class="text-button" type="button">VOLTAR AO BRIEFING</button></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/game.js?v=20261211-3"></script>
+  </body>
+</html>

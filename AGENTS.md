@@ -1,5 +1,5 @@
 # Orientações do projeto
 
-Este projeto é um redirecionamento estático da Netlify, sem framework ou código de servidor. `netlify.toml` define `public/` como diretório de publicação, e `public/_redirects` contém a regra de redirecionamento.
+Este repositório publica um protótipo FPS web estático, e não um redirecionador. `netlify.toml` publica `public/` sem etapa de build; mantenha o código executável nessa pasta.
 
-Mantenha a regra em um único lugar. O status 302 permite trocar o destino sem marcar o redirecionamento como permanente; `:splat` preserva o caminho original.
+O jogo é local contra bots e não tem PvP online, contas ou matchmaking. Não descreva essas funções como existentes sem implementar o backend correspondente. Preserve os controles desktop e touch e a arena de geometria original; não adicione marcas, mapas ou assets oficiais de CrossFire.
